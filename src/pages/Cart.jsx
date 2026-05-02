@@ -23,7 +23,7 @@ const Cart = () => {
   const total = subtotal + shipping;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 animate-fade-in">
       <Header />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -32,14 +32,14 @@ const Cart = () => {
         {state.cart.length === 0 ? (
           <div className="text-center py-12">
             <div className="bg-white rounded-lg shadow-md p-8">
-              <svg className="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-16 h-16 text-gray-400 mx-auto mb-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.1 5H19M7 13l-1.1 5M7 13h10m0 0v8a2 2 0 01-2 2H9a2 2 0 01-2-2v-8z" />
               </svg>
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Your cart is empty</h2>
               <p className="text-gray-600 mb-6">Add some products to get started!</p>
               <Link
                 to="/products"
-                className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+                className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-all duration-300 transform hover:scale-105"
               >
                 Continue Shopping
               </Link>
@@ -54,7 +54,7 @@ const Cart = () => {
                   <h2 className="text-xl font-semibold text-gray-900 mb-6">Cart Items</h2>
                   <div className="space-y-6">
                     {state.cart.map((item) => (
-                      <div key={item.id} className="flex items-center space-x-4 border-b pb-6">
+                      <div key={item.id} className="flex items-center space-x-4 border-b pb-6 transition-all duration-300 hover:transform hover:-translate-y-1 hover:shadow-lg">
                         <img
                           src={item.image}
                           alt={item.title}
@@ -69,25 +69,25 @@ const Cart = () => {
                         <div className="flex items-center space-x-2">
                           <button
                             onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
-                            className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center hover:bg-gray-300"
+                            className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all duration-200 transform hover:scale-110"
                           >
                             -
                           </button>
                           <span className="w-8 text-center">{item.quantity}</span>
                           <button
                             onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
-                            className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center hover:bg-gray-300"
+                            className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all duration-200 transform hover:scale-110"
                           >
                             +
                           </button>
                         </div>
                         <div className="text-right">
-                          <p className="text-lg font-semibold text-gray-900">
+                          <p className="text-lg font-semibold text-emerald-600">
                             ${(item.price * item.quantity).toFixed(2)}
                           </p>
                           <button
                             onClick={() => handleRemoveItem(item.id)}
-                            className="text-red-500 hover:text-red-700 text-sm mt-1"
+                            className="text-red-500 hover:text-red-700 text-sm mt-1 transition-all duration-200 transform hover:scale-105"
                           >
                             Remove
                           </button>
@@ -101,7 +101,7 @@ const Cart = () => {
 
             {/* Order Summary */}
             <div className="lg:col-span-1">
-              <div className="bg-white rounded-lg shadow-md p-6">
+              <div className="bg-gradient-to-br from-slate-50 to-slate-200 rounded-lg shadow-md p-6 border border-slate-200">
                 <h2 className="text-xl font-semibold text-gray-900 mb-6">Order Summary</h2>
                 <div className="space-y-4">
                   <div className="flex justify-between">
@@ -110,7 +110,7 @@ const Cart = () => {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Shipping</span>
-                    <span className="text-gray-900">
+                    <span className="text-emerald-600 font-semibold">
                       {shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}
                     </span>
                   </div>
@@ -122,15 +122,15 @@ const Cart = () => {
                   <hr />
                   <div className="flex justify-between text-lg font-semibold">
                     <span className="text-gray-900">Total</span>
-                    <span className="text-gray-900">${total.toFixed(2)}</span>
+                    <span className="text-emerald-600 font-bold">${total.toFixed(2)}</span>
                   </div>
                 </div>
-                <button className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors mt-6">
+                <button className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3 px-4 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl mt-6">
                   Proceed to Checkout
                 </button>
                 <Link
                   to="/products"
-                  className="w-full bg-gray-200 text-gray-900 py-3 px-4 rounded-lg font-semibold hover:bg-gray-300 transition-colors mt-4 block text-center"
+                  className="w-full bg-gray-200 text-gray-900 py-3 px-4 rounded-lg font-semibold hover:bg-gray-300 transition-all duration-300 transform hover:scale-105 mt-4 block text-center"
                 >
                   Continue Shopping
                 </Link>
